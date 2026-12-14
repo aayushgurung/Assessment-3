@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and compare fictional Australian entry-level vacancies on FirstRole.">
+  <title>Browse jobs | FirstRole</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vacancies.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span>FirstRole</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html" aria-current="page">Browse jobs</a></li>
+          <li><a href="apply.html">Apply</a></li>
+          <li><a href="media.html">Jobs in action</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page-main" tabindex="-1">
+    <div class="page-intro">
+      <h1>Browse jobs</h1>
+      <p>Explore sample entry-level roles around Australia. Open a listing to see what you’d do and what you’d need to get started.</p>
+    </div>
+    <noscript><p class="notice">Turn on JavaScript to browse and filter the sample roles.</p></noscript>
+    <section class="filters" aria-label="Filter jobs" id="job-filters" hidden>
+      <div class="field">
+        <label for="job-search">Job title or employer</label>
+        <input type="search" id="job-search" placeholder="e.g. IT support" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="job-type">Employment type</label>
+        <select id="job-type"><option value="">All types</option></select>
+      </div>
+      <button class="button button-secondary" id="clear-filters" type="button">Clear filters</button>
+    </section>
+
+    <p class="result-count" id="job-count" role="status" aria-atomic="true"></p>
+    <div class="job-list" id="job-list"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <h2>No matching jobs</h2>
+      <p>Try a different job title or employer, choose another employment type, or clear the filters.</p>
+    </div>
+    <template id="job-template">
+      <article class="job-card">
+        <div class="job-card-top">
+          <div>
+            <p class="tag" data-type></p>
+            <h2 data-title tabindex="-1"></h2>
+            <p class="job-meta" data-meta></p>
+          </div>
+          <a class="button button-secondary" data-apply>Apply for this role <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="job-description" data-description></p>
+        <details>
+          <summary>Duties and requirements</summary>
+          <div class="job-details">
+            <div><h3>What you’ll do</h3><ul data-duties></ul></div>
+            <div><h3>What you’ll need</h3><ul data-requirements></ul></div>
+          </div>
+        </details>
+      </article>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">FirstRole</span>
+      <p>Fictional employers and vacancies. Created for ICT726 at King’s Own Institute.</p>
+    </div>
+  </footer>
+</body>
+</html>

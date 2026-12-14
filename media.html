@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See what entry-level work can look like in the FirstRole workplace gallery.">
+  <title>Jobs in action | FirstRole</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vacancies.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↗</span>FirstRole</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="jobs.html">Browse jobs</a></li>
+          <li><a href="apply.html">Apply</a></li>
+          <li><a href="media.html" aria-current="page">Jobs in action</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page-main" tabindex="-1">
+    <div class="page-intro">
+      <h1>Jobs in action</h1>
+      <p>See what a task on the job might look like. Select a photo to enlarge it, or follow the link to read about the role.</p>
+    </div>
+    <div class="card-grid gallery" id="workplace-gallery"></div>
+    <p class="media-credit">AI-generated workplace scenes created for FirstRole. The people and employers are fictional.</p>
+    <noscript><p>Turn on JavaScript to open the workplace gallery.</p></noscript>
+    <template id="gallery-template">
+      <article class="gallery-card">
+        <button class="gallery-thumbnail" type="button" aria-haspopup="dialog" aria-controls="photo-dialog">
+          <img width="540" height="360" alt="">
+          <span class="expand-label">Enlarge photo <span aria-hidden="true">↗</span></span>
+        </button>
+        <div class="gallery-copy">
+          <h2 data-title></h2>
+          <p data-caption></p>
+          <a class="text-link" data-role>View role <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </template>
+    <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-title">
+      <div class="dialog-header">
+        <h2 id="photo-title">Workplace photo</h2>
+        <button class="button button-secondary" id="close-photo" type="button" autofocus>Close</button>
+      </div>
+      <figure>
+        <img id="large-photo" width="1200" height="800" alt="">
+        <figcaption id="photo-caption"></figcaption>
+      </figure>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span class="footer-brand">FirstRole</span>
+      <p>Fictional employers and vacancies. Created for ICT726 at King’s Own Institute.</p>
+    </div>
+  </footer>
+</body>
+</html>
